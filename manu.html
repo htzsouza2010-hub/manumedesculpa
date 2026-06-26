@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desculpa, Manu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:linear-gradient(160deg,#000000,#06113a,#0038a8);
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-2;
+}
+
+.heart{
+position:fixed;
+color:#5fa8ff;
+animation:fall linear infinite;
+opacity:.6;
+z-index:-1;
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-100px) rotate(0deg);
+opacity:0;
+}
+
+15%{
+opacity:1;
+}
+
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+.container{
+
+width:900px;
+max-width:90%;
+padding:50px;
+background:rgba(0,0,0,.55);
+border-radius:25px;
+backdrop-filter:blur(12px);
+border:2px solid rgba(65,105,225,.5);
+box-shadow:
+0 0 20px royalblue,
+0 0 50px rgba(65,105,225,.3);
+
+text-align:center;
+animation:fade 2s;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+h1{
+
+font-size:52px;
+margin-bottom:25px;
+color:#77b3ff;
+text-shadow:0 0 15px royalblue;
+
+}
+
+p{
+
+font-size:20px;
+line-height:1.8;
+margin-bottom:20px;
+color:#ddd;
+
+}
+
+.highlight{
+
+color:#7fc4ff;
+font-weight:bold;
+
+}
+
+button{
+
+margin-top:20px;
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+background:royalblue;
+color:white;
+transition:.4s;
+
+box-shadow:0 0 20px royalblue;
+
+}
+
+button:hover{
+
+transform:scale(1.08);
+
+background:#6aa8ff;
+
+box-shadow:
+0 0 15px #fff,
+0 0 35px royalblue;
+
+}
+
+#mensagem{
+
+margin-top:35px;
+font-size:22px;
+display:none;
+animation:fade 1s;
+
+}
+
+.ass{
+
+margin-top:35px;
+font-size:24px;
+color:#6aa8ff;
+font-weight:bold;
+
+}
+
+footer{
+
+margin-top:40px;
+font-size:14px;
+color:#888;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="container">
+
+<h1>💙 Me Desculpa, Manu 💙</h1>
+
+<p>
+
+Eu queria que esse site fosse uma forma diferente de te mostrar o quanto você é importante pra mim.
+
+</p>
+
+<p>
+
+Sei que palavras nem sempre conseguem apagar um erro, mas espero que consigam mostrar o quanto eu realmente me arrependo.
+
+</p>
+
+<p>
+
+Nunca foi minha intenção te machucar ou fazer você se sentir mal.
+
+</p>
+
+<p>
+
+Você merece respeito, carinho e sinceridade, e é exatamente isso que eu quero demonstrar daqui pra frente.
+
+</p>
+
+<p class="highlight">
+
+Só queria uma chance de mostrar que posso fazer melhor.
+
+</p>
+
+<button onclick="mostrar()">
+Clique aqui ❤️
+</button>
+
+<div id="mensagem">
+
+<h2>
+
+Obrigado por chegar até aqui.
+
+</h2>
+
+<p>
+
+Independentemente da sua decisão, quero que saiba que eu sempre vou desejar o seu bem.
+
+Você merece ser feliz.
+
+💙
+
+Se você puder, me desbloqueia.
+
+Prometo usar essa oportunidade apenas para conversar com respeito,
+
+pedir desculpas de verdade e ouvir você.
+
+Se preferir manter distância, eu vou respeitar sua decisão.
+
+</p>
+
+</div>
+
+<div class="ass">
+
+Com carinho,<br>
+
+Heitor
+
+</div>
+
+<footer>
+
+Feito especialmente para você ✨
+
+</footer>
+
+</div>
+
+<script>
+
+function mostrar(){
+
+document.getElementById("mensagem").style.display="block";
+
+}
+
+for(let i=0;i<40;i++){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="💙";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(15+Math.random()*25)+"px";
+
+h.style.animationDuration=(6+Math.random()*6)+"s";
+
+h.style.animationDelay=Math.random()*5+"s";
+
+document.body.appendChild(h);
+
+}
+
+// partículas
+
+const canvas=document.getElementById("particles");
+
+const ctx=canvas.getContext("2d");
+
+canvas.width=innerWidth;
+
+canvas.height=innerHeight;
+
+let particles=[];
+
+for(let i=0;i<120;i++){
+
+particles.push({
+
+x:Math.random()*canvas.width,
+
+y:Math.random()*canvas.height,
+
+r:Math.random()*2+1,
+
+dx:(Math.random()-.5),
+
+dy:(Math.random()-.5)
+
+});
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="rgba(80,140,255,.7)";
+
+particles.forEach(p=>{
+
+ctx.beginPath();
+
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+
+ctx.fill();
+
+p.x+=p.dx;
+
+p.y+=p.dy;
+
+if(p.x<0)p.x=canvas.width;
+if(p.x>canvas.width)p.x=0;
+
+if(p.y<0)p.y=canvas.height;
+if(p.y>canvas.height)p.y=0;
+
+});
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+window.onresize=()=>{
+
+canvas.width=innerWidth;
+
+canvas.height=innerHeight;
+
+}
+
+</script>
+
+</body>
+</html>
